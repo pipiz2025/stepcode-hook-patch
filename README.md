@@ -2,7 +2,7 @@
 
 给 StepCode 桌面端 `@step-harness/web` 的 `server.js` 打一个可校验、可回滚的插件 hook 补丁（plan A）。只依赖 Node.js 22 标准库，无第三方依赖。
 
-仓库地址：<https://github.com/pipiz2025/stepcode-hook-patch>（私有仓库，需要 owner 授权）。
+仓库地址：<https://github.com/pipiz2025/stepcode-hook-patch>。开源协议：MIT。
 
 工具不会使用 `--force`，也不会修改 `--install-dir` 指定的 StepCode 目录之外的任何已安装 StepCode 文件；所有写入都发生在目标 `server.js` 和状态目录内。以下示例以 `D:\software\StepCode` 作为 StepCode 安装目录，请按实际路径替换。
 
@@ -15,7 +15,7 @@
 ## 快速开始
 
 ```powershell
-# 获取代码（需要私有仓库访问权限）
+# 获取代码
 git clone https://github.com/pipiz2025/stepcode-hook-patch.git
 Set-Location stepcode-hook-patch
 
@@ -269,3 +269,7 @@ node --test tests/patch.test.mjs
 - 补丁 helper 依赖 bundle 顶层的 `listInstalledStepPlugins` 与 `readStepPluginManifest`；其余文件系统/路径能力在 helper 内动态导入并本地实现。升级后仍需验证这两个符号仍存在且行为一致。
 - `ensure` 对未知版本/哈希只做锚点与语法校验，不保证运行时语义完全一致；若新版本改动了 hook 调用上下文（例如调用点不再是 async 上下文），需要人工复核。
 - 本工具不处理 Electron 代码签名或安装器校验；修改 `server.js` 后若应用有完整性校验，需要另行评估。
+
+## License
+
+本项目使用 [MIT License](LICENSE)。
